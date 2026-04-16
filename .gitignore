@@ -1,0 +1,10 @@
+﻿.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+build/
+backend/data/submissions.json
+backend/data/*.xlsx

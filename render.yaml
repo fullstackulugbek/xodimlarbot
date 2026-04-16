@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: xodimlarbot-backend
+    runtime: python
+    plan: free
+    rootDir: fixed_xodim_form_project/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: EXCEL_FILE_NAME
+        value: xodimlar.xlsx
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_CHAT_IDS
+        sync: false
+      - key: FRONTEND_ORIGINS
+        sync: false
+      - key: DATA_DIR
+        value: /opt/render/project/src/fixed_xodim_form_project/backend/data
