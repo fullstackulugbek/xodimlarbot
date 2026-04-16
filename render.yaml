@@ -3,7 +3,7 @@ services:
     name: xodimlarbot-backend
     runtime: python
     plan: free
-    rootDir: fixed_xodim_form_project/backend
+    rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app
     healthCheckPath: /api/health
@@ -19,4 +19,4 @@ services:
       - key: FRONTEND_ORIGINS
         sync: false
       - key: DATA_DIR
-        value: /opt/render/project/src/fixed_xodim_form_project/backend/data
+        value: /opt/render/project/src/backend/data
